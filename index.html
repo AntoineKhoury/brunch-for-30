@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>BRUNCH - LUNCH !</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -24,7 +22,6 @@
       --black-58: rgba(0, 0, 0, 0.58);
       --black-08: rgba(0, 0, 0, 0.08);
       --black-14: rgba(0, 0, 0, 0.14);
-      --bg: #FFFFFF;
     }
 
     html, body {
@@ -50,7 +47,6 @@
       flex-direction: column;
     }
 
-    /* Header */
     .menu-header {
       position: sticky;
       top: 0;
@@ -75,11 +71,6 @@
       cursor: pointer;
     }
 
-    .back-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
     .header-title {
       flex: 1;
       text-align: center;
@@ -95,7 +86,6 @@
       height: 20px;
     }
 
-    /* Category Nav */
     .category-nav {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -135,14 +125,12 @@
       border-color: var(--black);
     }
 
-    /* Content */
     .menu-content {
       flex: 1;
       overflow-y: auto;
       padding-bottom: 32px;
     }
 
-    /* Category Section */
     .category-section {
       padding: 0 16px;
     }
@@ -156,7 +144,6 @@
       font-weight: 500;
       letter-spacing: -0.05em;
       line-height: 1.2;
-      margin-bottom: 4px;
     }
 
     .category-subtitle {
@@ -168,7 +155,6 @@
       margin-top: 4px;
     }
 
-    /* Menu Item */
     .menu-item {
       display: flex;
       gap: 12px;
@@ -233,7 +219,6 @@
       object-fit: cover;
     }
 
-    /* Photo placeholder for sister's pics */
     .photo-placeholder {
       width: 112px;
       height: 112px;
@@ -244,7 +229,6 @@
       justify-content: center;
       flex-shrink: 0;
       align-self: center;
-      position: relative;
       overflow: hidden;
     }
 
@@ -257,7 +241,19 @@
       font-weight: 500;
     }
 
-    /* Banner block */
+    .sister-photo {
+      width: 100%;
+      padding: 16px;
+    }
+
+    .sister-photo img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      object-fit: cover;
+      max-height: 280px;
+    }
+
     .promo-banner {
       margin: 0 0 8px;
       border-radius: 16px;
@@ -270,13 +266,16 @@
       cursor: pointer;
     }
 
+    .promo-banner-text {
+      flex: 1;
+    }
+
     .promo-banner p {
       color: #fff;
       font-size: 18px;
       font-weight: 500;
       letter-spacing: -0.03em;
       line-height: 1.3;
-      max-width: 60%;
     }
 
     .promo-learn-more {
@@ -288,14 +287,25 @@
       margin-top: 8px;
     }
 
-    /* Section divider */
+    .promo-banner-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .promo-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .section-divider {
       height: 8px;
       background: var(--black-08);
-      margin: 0 -16px;
     }
 
-    /* More to explore */
     .explore-title {
       font-size: 18px;
       font-weight: 500;
@@ -315,7 +325,6 @@
       overflow: hidden;
       aspect-ratio: 16/9;
       position: relative;
-      background: var(--gold);
     }
 
     .explore-tile img {
@@ -337,22 +346,22 @@
       background: linear-gradient(transparent, rgba(0,0,0,0.5));
     }
 
-    .explore-tile-label-dark {
-      color: var(--white);
+    .explore-tile-solid {
+      display: flex;
+      align-items: flex-end;
       padding: 12px;
       font-size: 14px;
       font-weight: 500;
       letter-spacing: -0.03em;
+      color: var(--white);
     }
 
-    /* Utility */
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
   </style>
 </head>
 <body>
   <div id="root">
-    <!-- Sticky Header -->
     <div class="menu-header">
       <div class="header-top">
         <div class="back-btn">
@@ -370,17 +379,16 @@
       <nav class="category-nav">
         <ul class="category-list">
           <li><a class="category-tab active" href="#baguetts-brunch">BAGUETT'S BRUNCH</a></li>
-          <li><a class="category-tab" href="#special-crazy">SPÉCIAL CRAZY !</a></li>
+          <li><a class="category-tab" href="#special-crazy">SPECIAL CRAZY !</a></li>
           <li><a class="category-tab" href="#grill-cheese">GRILL CHEESE</a></li>
           <li><a class="category-tab" href="#pancakes">🥞 PANCAKES 🥞</a></li>
           <li><a class="category-tab" href="#toast-pain-perdu">TOAST & PAIN PERDU</a></li>
           <li><a class="category-tab" href="#nos-bowls">Nos Bowls !</a></li>
-          <li><a class="category-tab" href="#patisseries">PÂTISSERIES & VIENNOISERIES</a></li>
+          <li><a class="category-tab" href="#patisseries">PATISSERIES & VIENNOISERIES</a></li>
         </ul>
       </nav>
     </div>
 
-    <!-- Scrollable Content -->
     <div class="menu-content">
 
       <!-- BAGUETT'S BRUNCH -->
@@ -401,18 +409,30 @@ Un mini yaourt granola ou mini pudding chia
 Un croissant
 PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/f6144e4e-d53b-4482-9f4a-d468c9f32e4e.png" alt="Brunch Moliere"></div>
         </div>
       </div>
 
       <div class="section-divider"></div>
 
-      <!-- SPÉCIAL CRAZY ! -->
+      <!-- SPECIAL CRAZY ! -->
       <div class="category-section" id="special-crazy">
         <div class="category-header">
-          <p class="category-title">SPÉCIAL CRAZY !</p>
+          <p class="category-title">SPECIAL CRAZY !</p>
           <p class="category-subtitle">CROISSANTS CHAUDS ET GARNIS :)</p>
+        </div>
+
+        <div class="promo-banner">
+          <div class="promo-banner-text">
+            <p>TRY TO WIN A BRUNCH FOR TWO</p>
+            <div class="promo-learn-more">
+              Learn more
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
+                <path d="M6 20.23L7.80459 22L18 12L7.80459 2L6 3.77L14.3908 12L6 20.23Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+          <div class="promo-banner-img"><img src="images/4bdbca7f-67ed-46d5-8e17-b21359e7c7c6.png" alt="Promo"></div>
         </div>
 
         <div class="menu-item">
@@ -429,8 +449,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€15.00</p>
             <p class="item-description">Croissant pur beurre AOP toasté et garni de 2 oeufs pochés, fines tranches de saumon fumé, sauce Bénédicte et herbes.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_0b0c5369-1c07-4352-8524-b429f0115dc6.png" alt="Crazy Beneaddict"></div>
         </div>
 
         <div class="menu-item">
@@ -439,10 +458,11 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€15.00</p>
             <p class="item-description">Croissant pur beurre AOP toasté et garni de pastrami snacké, brouillade, et emmental, ciboulette et sirop d'érable</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_5382152e-e84f-4e15-b4f7-aa7109300498.png" alt="Crazy Pastrameeee"></div>
         </div>
       </div>
+
+      <div class="sister-photo"><img src="images/sister1.jpg" alt=""></div>
 
       <div class="section-divider"></div>
 
@@ -459,8 +479,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€16.00</p>
             <p class="item-description">Sur pain intégral : pastrami snacké, œufs fermier brouillés, crème de parmesan, oignons grillés, ciboulette, accompagné de roquette.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_0e37910f-ecaf-42c5-b005-e0f06250c0da.png" alt="Pastraclub"></div>
         </div>
 
         <div class="menu-item">
@@ -469,8 +488,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€16.00</p>
             <p class="item-description">Sur pain intégral : champignons rôtis à l'ail et au persil, œufs brouillés, crème de parmesan, pousses d'épinard. Accompagnement : roquette.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_a7ea34a1-82bc-4ee5-abb7-b44f2e507e27.png" alt="Veggieclub"></div>
         </div>
       </div>
 
@@ -488,8 +506,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€15.50</p>
             <p class="item-description">Deux œufs au plat, servis avec du pastrami snacké, nappés de sirop d'érable et ciboulette.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_20435a66-ac4b-4b84-988c-996fadc0a34c.png" alt="Pancakes Freemi Pastrami"></div>
         </div>
 
         <div class="menu-item">
@@ -498,8 +515,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€15.50</p>
             <p class="item-description">Deux œufs au plat, servis avec du saumon fumé, nappés de sirop d'érable et ciboulette.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_c4a2250f-dcb5-4b62-9027-167840b8b64f.png" alt="Pancakes Freemi Saumon"></div>
         </div>
 
         <div class="menu-item">
@@ -509,8 +525,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-description">Pâte à tartiner maison & bananes</p>
             <span class="item-tag">Allergen</span>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_dd0a075b-93c9-4ac1-ac0b-eea775da0e4b.png" alt="Sexy Choc Pancakes"></div>
         </div>
 
         <div class="menu-item">
@@ -518,10 +533,11 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-name">TUTTI FRUTTI PANCAKES MO</p>
             <p class="item-price">€14.50</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_da9db479-1a95-4fa0-9877-216c8cb7fba5.png" alt="Tutti Frutti Pancakes"></div>
         </div>
       </div>
+
+      <div class="sister-photo"><img src="images/sister2.jpg" alt=""></div>
 
       <div class="section-divider"></div>
 
@@ -538,8 +554,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-description">Ecrasé d'avocat avec du citron vert et son zeste oignon ciboulette et servi avec un accompagnement maison de haricots noirs cuisinés avec des oignons rouges, persil et en topping grenade coriandre, cébette & huile d'olive</p>
             <span class="item-tag">Allergen</span>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_9c2abf3a-a9ed-497d-a426-a9e473131e56.png" alt="Avocado Toast"></div>
         </div>
 
         <div class="menu-item">
@@ -548,8 +563,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€14.00</p>
             <p class="item-description">Généreuse Burrata accompagnée de croquantes tomates cerises, d'herbes fraîches et de pain intégral aux farines anciennes toasté à l'huile d'olive.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_1d91a8d5-84dc-4e25-ab20-d0cf8a85d38f.png" alt="Burrata Toast"></div>
         </div>
 
         <div class="menu-item">
@@ -558,8 +572,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€13.50</p>
             <p class="item-description">Brioche perdue servi avec notre pâte à tartiner maison chocolat-noisette, caramel maison, toping noisettes caramélisées & bananes.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_a79c34a1-9638-44a3-ac26-a5ee3e3f838a.png" alt="Pain Perdu Crush"></div>
         </div>
 
         <div class="menu-item">
@@ -568,8 +581,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-price">€15.00</p>
             <p class="item-description">Brioche perdue servie avec ganache vanille chocolat blanc, pommes rôties au beurre et topping caramel maison & noisettes caramélisées.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_cf61d5f4-3868-4798-9b6e-de8b70f0f6e4.png" alt="Pain Perdu Miss Tatin"></div>
         </div>
       </div>
 
@@ -588,8 +600,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-description">Oeufs brouillés accompagné de champignons rôtis et halloumi snacké et servi avec un pain intégral aux farines anciennes</p>
             <span class="item-tag">Allergen</span>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_97063197-99ea-4852-8947-4fb39b496781.png" alt="Brouillade"></div>
         </div>
 
         <div class="menu-item">
@@ -599,8 +610,7 @@ PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
             <p class="item-description">Quinoa, servi avec légumes de saison rôtis et crus, fines tranches d'avocat, halloumi snacké.
 Sauce sésame doré.</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_15486f91-fa26-4320-aed8-39d6a46e5db0.png" alt="Buddha Bowl"></div>
         </div>
 
         <div class="menu-item">
@@ -609,8 +619,7 @@ Sauce sésame doré.</p>
             <p class="item-price">€12.50</p>
             <p class="item-description">Poudre d'acaï mixé avec myrtilles, framboises, banane lait de coco, sirop maison de fleur d'hibiscus</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_efbd5203-f364-46d7-85b3-73efb2ee71d1.png" alt="Acai Bowl"></div>
         </div>
 
         <div class="menu-item">
@@ -619,8 +628,7 @@ Sauce sésame doré.</p>
             <p class="item-price">€11.50</p>
             <p class="item-description">Servi avec des fruits frais</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_6616b120-38b5-41ae-ba59-12808ed80bdd.png" alt="Yaourt Grec Granola"></div>
         </div>
 
         <div class="menu-item">
@@ -628,8 +636,7 @@ Sauce sésame doré.</p>
             <p class="item-name">PORRIDGE</p>
             <p class="item-price">€9.50</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_085bfaca-9e60-497c-8f9f-d610a7e5b9da.png" alt="Porridge"></div>
         </div>
 
         <div class="menu-item">
@@ -637,17 +644,18 @@ Sauce sésame doré.</p>
             <p class="item-name">BAGUETT'S CORBEILLE</p>
             <p class="item-price">€8.50</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_4d2feaac-2920-4190-a074-9a6fc5c76375.png" alt="Baguetts Corbeille"></div>
         </div>
       </div>
 
+      <div class="sister-photo"><img src="images/sister3.jpg" alt=""></div>
+
       <div class="section-divider"></div>
 
-      <!-- PÂTISSERIES & VIENNOISERIES -->
+      <!-- PATISSERIES & VIENNOISERIES -->
       <div class="category-section" id="patisseries">
         <div class="category-header">
-          <p class="category-title">PÂTISSERIES & VIENNOISERIES</p>
+          <p class="category-title">PATISSERIES & VIENNOISERIES</p>
           <p class="category-subtitle">Toutes nos pâtisseries sont faites maison et sans gluten</p>
         </div>
 
@@ -658,8 +666,7 @@ Sauce sésame doré.</p>
             <p class="item-description">SANS GLUTEN, gourmand avec farine de chataîgne, maïs, et riz servis avec ganache vanille maison</p>
             <span class="item-tag">Allergen</span>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_834975bc-e238-4b2d-a28f-58c25a5dd080.png" alt="Banana Bread"></div>
         </div>
 
         <div class="menu-item">
@@ -668,8 +675,7 @@ Sauce sésame doré.</p>
             <p class="item-price">€5.50</p>
             <p class="item-description">SANS GLUTEN avec au choix myrtilles fraîches et coulis de fruits ou pépites de chocolat et pate à tartiner maison</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_d774a785-cb25-4a4b-98ce-b949bf6cedf3.png" alt="Muffin"></div>
         </div>
 
         <div class="menu-item">
@@ -678,8 +684,7 @@ Sauce sésame doré.</p>
             <p class="item-price">€3.90</p>
             <p class="item-description">Avec pistoles de chocolat noir et au lait, farines de châtaigne, maïs et riz</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_b9da5936-2900-457f-9284-f86de09beda0.png" alt="Cookie Sans Gluten"></div>
         </div>
 
         <div class="menu-item">
@@ -688,8 +693,7 @@ Sauce sésame doré.</p>
             <p class="item-price">€6.00</p>
             <p class="item-description">SANS GLUTEN, gâteau au chocolat noir 64% et oeufs fermiers, sans farine</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_17571632-7e69-46a5-832d-3d2d98a7cda8.png" alt="Moelleux Chocolat"></div>
         </div>
 
         <div class="menu-item">
@@ -697,8 +701,7 @@ Sauce sésame doré.</p>
             <p class="item-name">CROISSANT</p>
             <p class="item-price">€2.50</p>
           </div>
-          <!-- 📸 REPLACE: Add your sister's photo here -->
-          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+          <div class="item-image"><img src="images/40711_181d0bdb-fb71-4f9c-be0c-85266045161d.png" alt="Croissant"></div>
         </div>
       </div>
 
@@ -708,16 +711,19 @@ Sauce sésame doré.</p>
       <p class="explore-title">More to explore</p>
       <div class="explore-grid">
         <div class="explore-tile" style="background: #C94D00;">
-          <p class="explore-tile-label-dark">TRY TO WIN A BRUNCH FOR TWO</p>
+          <div class="explore-tile-solid">TRY TO WIN A BRUNCH FOR TWO</div>
         </div>
-        <div class="explore-tile" style="background: var(--gold);">
-          <p class="explore-tile-label-dark">BRUNCH - LUNCH !</p>
+        <div class="explore-tile">
+          <img src="images/41ff157e-15dd-4fa9-ba1d-2e2405dbc474-thumbnail.webp" alt="Brunch Lunch">
+          <div class="explore-tile-label">BRUNCH - LUNCH !</div>
         </div>
-        <div class="explore-tile" style="background: var(--gold-dark);">
-          <p class="explore-tile-label-dark">COFFEE SHOP</p>
+        <div class="explore-tile">
+          <img src="images/251b6ea6-b06e-4f18-9256-cfc79577740d-thumbnail.webp" alt="Coffee Shop">
+          <div class="explore-tile-label">COFFEE SHOP</div>
         </div>
-        <div class="explore-tile" style="background: var(--gold-mid);">
-          <p class="explore-tile-label-dark">PÂTISSERIES</p>
+        <div class="explore-tile">
+          <img src="images/8b01ec2d-6cf7-4592-bac6-fb8f6f29c5e6-thumbnail.webp" alt="Patisseries">
+          <div class="explore-tile-label">PATISSERIES</div>
         </div>
       </div>
 
@@ -725,7 +731,6 @@ Sauce sésame doré.</p>
   </div>
 
   <script>
-    // Category tab active state on scroll
     const sections = document.querySelectorAll('.category-section');
     const tabs = document.querySelectorAll('.category-tab');
     const menuContent = document.querySelector('.menu-content');
@@ -749,7 +754,6 @@ Sauce sésame doré.</p>
 
     menuContent.addEventListener('scroll', updateActiveTab);
 
-    // Smooth scroll to category on tab click
     tabs.forEach(tab => {
       tab.addEventListener('click', e => {
         e.preventDefault();
