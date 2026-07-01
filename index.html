@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>BRUNCH - LUNCH !</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #BA8B5F;
+      --gold-light: #D7B784;
+      --gold-dark: #8D6A48;
+      --gold-mid: #C1976F;
+      --black: #000000;
+      --white: #FFFFFF;
+      --black-58: rgba(0, 0, 0, 0.58);
+      --black-08: rgba(0, 0, 0, 0.08);
+      --black-14: rgba(0, 0, 0, 0.14);
+      --bg: #FFFFFF;
+    }
+
+    html, body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+      color: var(--black);
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    #root {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100dvh;
+      background: var(--white);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .menu-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      gap: 8px;
+    }
+
+    .back-btn {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .header-title {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+    }
+
+    .header-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Category Nav */
+    .category-nav {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 16px 12px;
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      white-space: nowrap;
+    }
+
+    .category-tab {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--black-58);
+      background: transparent;
+      border: 1px solid var(--black-14);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .category-tab.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* Content */
+    .menu-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 32px;
+    }
+
+    /* Category Section */
+    .category-section {
+      padding: 0 16px;
+    }
+
+    .category-header {
+      padding: 24px 0 16px;
+    }
+
+    .category-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .category-subtitle {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--black-58);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    /* Menu Item */
+    .menu-item {
+      display: flex;
+      gap: 12px;
+      padding: 16px 0;
+    }
+
+    .menu-item + .menu-item {
+      border-top: 1px solid var(--black-08);
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .item-description {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    .item-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      background: var(--black-08);
+      color: var(--black);
+    }
+
+    .item-image {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      align-self: center;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Photo placeholder for sister's pics */
+    .photo-placeholder {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      align-self: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder span {
+      font-size: 11px;
+      color: var(--white);
+      text-align: center;
+      padding: 8px;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    /* Banner block */
+    .promo-banner {
+      margin: 0 0 8px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #C94D00;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .promo-banner p {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      max-width: 60%;
+    }
+
+    .promo-learn-more {
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    /* Section divider */
+    .section-divider {
+      height: 8px;
+      background: var(--black-08);
+      margin: 0 -16px;
+    }
+
+    /* More to explore */
+    .explore-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      padding: 24px 16px 12px;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 16px 24px;
+    }
+
+    .explore-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      position: relative;
+      background: var(--gold);
+    }
+
+    .explore-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .explore-tile-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    }
+
+    .explore-tile-label-dark {
+      color: var(--white);
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    /* Utility */
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <!-- Sticky Header -->
+    <div class="menu-header">
+      <div class="header-top">
+        <div class="back-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.0892 4.41058C13.4147 4.73602 13.4147 5.26366 13.0892 5.58909L8.6785 9.99984L13.0892 14.4106C13.4147 14.736 13.4147 15.2637 13.0892 15.5891C12.7638 15.9145 12.2362 15.9145 11.9107 15.5891L6.91073 10.5891C6.5853 10.2637 6.5853 9.73602 6.91073 9.41058L11.9107 4.41058C12.2362 4.08514 12.7638 4.08514 13.0892 4.41058Z" fill="#000"/>
+          </svg>
+        </div>
+        <p class="header-title">BRUNCH - LUNCH !</p>
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M15 4.99992C14.0795 4.99992 13.3333 5.74611 13.3333 6.66659C13.3333 7.58706 14.0795 8.33325 15 8.33325C15.9205 8.33325 16.6667 7.58706 16.6667 6.66659C16.6667 5.74611 15.9205 4.99992 15 4.99992ZM11.7717 5.83325C12.1417 4.39556 13.4468 3.33325 15 3.33325C16.8409 3.33325 18.3333 4.82564 18.3333 6.66659C18.3333 8.50753 16.8409 9.99992 15 9.99992C13.4468 9.99992 12.1417 8.93761 11.7717 7.49992L2.5 7.49992C2.03976 7.49992 1.66667 7.12682 1.66667 6.66659C1.66667 6.20635 2.03976 5.83325 2.5 5.83325L11.7717 5.83325ZM5 11.6666C4.07953 11.6666 3.33333 12.4128 3.33333 13.3333C3.33333 14.2537 4.07953 14.9999 5 14.9999C5.92047 14.9999 6.66667 14.2537 6.66667 13.3333C6.66667 12.4128 5.92047 11.6666 5 11.6666ZM1.66667 13.3333C1.66667 11.4923 3.15905 9.99992 5 9.99992C6.5532 9.99992 7.85828 11.0622 8.22832 12.4999L17.5 12.4999C17.9602 12.4999 18.3333 12.873 18.3333 13.3333C18.3333 13.7935 17.9602 14.1666 17.5 14.1666L8.22832 14.1666C7.85828 15.6043 6.5532 16.6666 5 16.6666C3.15905 16.6666 1.66667 15.1742 1.66667 13.3333Z" fill="#000"/>
+          </svg>
+        </div>
+      </div>
+      <nav class="category-nav">
+        <ul class="category-list">
+          <li><a class="category-tab active" href="#baguetts-brunch">BAGUETT'S BRUNCH</a></li>
+          <li><a class="category-tab" href="#special-crazy">SPÉCIAL CRAZY !</a></li>
+          <li><a class="category-tab" href="#grill-cheese">GRILL CHEESE</a></li>
+          <li><a class="category-tab" href="#pancakes">🥞 PANCAKES 🥞</a></li>
+          <li><a class="category-tab" href="#toast-pain-perdu">TOAST & PAIN PERDU</a></li>
+          <li><a class="category-tab" href="#nos-bowls">Nos Bowls !</a></li>
+          <li><a class="category-tab" href="#patisseries">PÂTISSERIES & VIENNOISERIES</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="menu-content">
+
+      <!-- BAGUETT'S BRUNCH -->
+      <div class="category-section" id="baguetts-brunch">
+        <div class="category-header">
+          <p class="category-title">BAGUETT'S BRUNCH</p>
+          <p class="category-subtitle">Formule brunch</p>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BRUNCH MOLIERE</p>
+            <p class="item-price">€30.00</p>
+            <p class="item-description">Par ce qu'on a envie de tout testé alors notre Brunch est fait pour toi !!
+Une boisson chaude au choix : café/ thé/chocolat ( autres boissons : +2e)
+Une boisson froide : citronnade / thé glacé
+Un plat au choix salé ou sucré
+Un mini yaourt granola ou mini pudding chia
+Un croissant
+PIMP TON BRUNCH ! Mimosa ou Richelieu +7e</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- SPÉCIAL CRAZY ! -->
+      <div class="category-section" id="special-crazy">
+        <div class="category-header">
+          <p class="category-title">SPÉCIAL CRAZY !</p>
+          <p class="category-subtitle">CROISSANTS CHAUDS ET GARNIS :)</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">CRAZY PINK BUNNY</p>
+            <p class="item-price">€15.00</p>
+            <p class="item-description">Croissant roulé dans un sucre vanillé et garni d'une ganache vanille chocolat blanc et framboises fraîches, topping sirop d'hibiscus framboises et canneberge</p>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">CRAZY BENEADDICT</p>
+            <p class="item-price">€15.00</p>
+            <p class="item-description">Croissant pur beurre AOP toasté et garni de 2 oeufs pochés, fines tranches de saumon fumé, sauce Bénédicte et herbes.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">CRAZY PASTRAMEEEE</p>
+            <p class="item-price">€15.00</p>
+            <p class="item-description">Croissant pur beurre AOP toasté et garni de pastrami snacké, brouillade, et emmental, ciboulette et sirop d'érable</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- GRILL CHEESE -->
+      <div class="category-section" id="grill-cheese">
+        <div class="category-header">
+          <p class="category-title">GRILL CHEESE</p>
+          <p class="category-subtitle">SO TOASTY !!!</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">PASTRACLUB</p>
+            <p class="item-price">€16.00</p>
+            <p class="item-description">Sur pain intégral : pastrami snacké, œufs fermier brouillés, crème de parmesan, oignons grillés, ciboulette, accompagné de roquette.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">VEGGIECLUB</p>
+            <p class="item-price">€16.00</p>
+            <p class="item-description">Sur pain intégral : champignons rôtis à l'ail et au persil, œufs brouillés, crème de parmesan, pousses d'épinard. Accompagnement : roquette.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- PANCAKES -->
+      <div class="category-section" id="pancakes">
+        <div class="category-header">
+          <p class="category-title">🥞 PANCAKES 🥞</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">🥞 PANCAKES FREEMI PASTRAMI</p>
+            <p class="item-price">€15.50</p>
+            <p class="item-description">Deux œufs au plat, servis avec du pastrami snacké, nappés de sirop d'érable et ciboulette.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">🥞 PANCAKES FREEMI SAUMON</p>
+            <p class="item-price">€15.50</p>
+            <p class="item-description">Deux œufs au plat, servis avec du saumon fumé, nappés de sirop d'érable et ciboulette.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">SEXY CHOC' PANCAKES</p>
+            <p class="item-price">€14.50</p>
+            <p class="item-description">Pâte à tartiner maison & bananes</p>
+            <span class="item-tag">Allergen</span>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">TUTTI FRUTTI PANCAKES MO</p>
+            <p class="item-price">€14.50</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- TOAST & PAIN PERDU -->
+      <div class="category-section" id="toast-pain-perdu">
+        <div class="category-header">
+          <p class="category-title">TOAST & PAIN PERDU</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">AVOCADO TOAST</p>
+            <p class="item-price">€15.00</p>
+            <p class="item-description">Ecrasé d'avocat avec du citron vert et son zeste oignon ciboulette et servi avec un accompagnement maison de haricots noirs cuisinés avec des oignons rouges, persil et en topping grenade coriandre, cébette & huile d'olive</p>
+            <span class="item-tag">Allergen</span>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BURRATA TOAST</p>
+            <p class="item-price">€14.00</p>
+            <p class="item-description">Généreuse Burrata accompagnée de croquantes tomates cerises, d'herbes fraîches et de pain intégral aux farines anciennes toasté à l'huile d'olive.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">PAIN PERDU CRUSH</p>
+            <p class="item-price">€13.50</p>
+            <p class="item-description">Brioche perdue servi avec notre pâte à tartiner maison chocolat-noisette, caramel maison, toping noisettes caramélisées & bananes.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">PAIN PERDU MISS TATIN</p>
+            <p class="item-price">€15.00</p>
+            <p class="item-description">Brioche perdue servie avec ganache vanille chocolat blanc, pommes rôties au beurre et topping caramel maison & noisettes caramélisées.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Nos Bowls ! -->
+      <div class="category-section" id="nos-bowls">
+        <div class="category-header">
+          <p class="category-title">Nos Bowls !</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BROUILLADE</p>
+            <p class="item-price">€15.50</p>
+            <p class="item-description">Oeufs brouillés accompagné de champignons rôtis et halloumi snacké et servi avec un pain intégral aux farines anciennes</p>
+            <span class="item-tag">Allergen</span>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BUDDHA BOWL en semaine</p>
+            <p class="item-price">€15.50</p>
+            <p class="item-description">Quinoa, servi avec légumes de saison rôtis et crus, fines tranches d'avocat, halloumi snacké.
+Sauce sésame doré.</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">ACAI BOWL</p>
+            <p class="item-price">€12.50</p>
+            <p class="item-description">Poudre d'acaï mixé avec myrtilles, framboises, banane lait de coco, sirop maison de fleur d'hibiscus</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">YAOURT GREC & GRANOLA MAISON</p>
+            <p class="item-price">€11.50</p>
+            <p class="item-description">Servi avec des fruits frais</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">PORRIDGE</p>
+            <p class="item-price">€9.50</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BAGUETT'S CORBEILLE</p>
+            <p class="item-price">€8.50</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- PÂTISSERIES & VIENNOISERIES -->
+      <div class="category-section" id="patisseries">
+        <div class="category-header">
+          <p class="category-title">PÂTISSERIES & VIENNOISERIES</p>
+          <p class="category-subtitle">Toutes nos pâtisseries sont faites maison et sans gluten</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">BANANA BREAD</p>
+            <p class="item-price">€6.00</p>
+            <p class="item-description">SANS GLUTEN, gourmand avec farine de chataîgne, maïs, et riz servis avec ganache vanille maison</p>
+            <span class="item-tag">Allergen</span>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">MUFFIN</p>
+            <p class="item-price">€5.50</p>
+            <p class="item-description">SANS GLUTEN avec au choix myrtilles fraîches et coulis de fruits ou pépites de chocolat et pate à tartiner maison</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">COOKIE SANS GLUTEN</p>
+            <p class="item-price">€3.90</p>
+            <p class="item-description">Avec pistoles de chocolat noir et au lait, farines de châtaigne, maïs et riz</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">MOELLEUX CHOCOLAT</p>
+            <p class="item-price">€6.00</p>
+            <p class="item-description">SANS GLUTEN, gâteau au chocolat noir 64% et oeufs fermiers, sans farine</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-info">
+            <p class="item-name">CROISSANT</p>
+            <p class="item-price">€2.50</p>
+          </div>
+          <!-- 📸 REPLACE: Add your sister's photo here -->
+          <div class="photo-placeholder"><span>📸 Add photo here</span></div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- More to explore -->
+      <p class="explore-title">More to explore</p>
+      <div class="explore-grid">
+        <div class="explore-tile" style="background: #C94D00;">
+          <p class="explore-tile-label-dark">TRY TO WIN A BRUNCH FOR TWO</p>
+        </div>
+        <div class="explore-tile" style="background: var(--gold);">
+          <p class="explore-tile-label-dark">BRUNCH - LUNCH !</p>
+        </div>
+        <div class="explore-tile" style="background: var(--gold-dark);">
+          <p class="explore-tile-label-dark">COFFEE SHOP</p>
+        </div>
+        <div class="explore-tile" style="background: var(--gold-mid);">
+          <p class="explore-tile-label-dark">PÂTISSERIES</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Category tab active state on scroll
+    const sections = document.querySelectorAll('.category-section');
+    const tabs = document.querySelectorAll('.category-tab');
+    const menuContent = document.querySelector('.menu-content');
+
+    function updateActiveTab() {
+      let current = '';
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 150) {
+          current = section.id;
+        }
+      });
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.getAttribute('href') === '#' + current) {
+          tab.classList.add('active');
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    }
+
+    menuContent.addEventListener('scroll', updateActiveTab);
+
+    // Smooth scroll to category on tab click
+    tabs.forEach(tab => {
+      tab.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = tab.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
